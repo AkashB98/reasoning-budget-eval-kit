@@ -1,0 +1,118 @@
+{
+  "failed": 0,
+  "headline": {
+    "boundary_case": {
+      "above": {
+        "correct": true,
+        "tokens_used": 128
+      },
+      "below": {
+        "correct": false,
+        "tokens_used": 127
+      },
+      "exact": {
+        "correct": true,
+        "tokens_used": 128
+      },
+      "passed": true,
+      "required_tokens": 128
+    },
+    "classes": {
+      "long_chain": {
+        "cost_pick": {
+          "accuracy": 0.91,
+          "budget": 512,
+          "cost_per_correct": 311.032967
+        },
+        "found_knee": 512,
+        "knee_error_steps": 0,
+        "planted_knee": 512
+      },
+      "medium_chain": {
+        "cost_pick": {
+          "accuracy": 0.9,
+          "budget": 128,
+          "cost_per_correct": 80.35
+        },
+        "found_knee": 128,
+        "knee_error_steps": 0,
+        "planted_knee": 128
+      },
+      "no_knee_open_ended": {
+        "cost_pick": {
+          "accuracy": 0.7,
+          "budget": 1024,
+          "cost_per_correct": 655.285714
+        },
+        "found_knee": null,
+        "knee_error_steps": null,
+        "planted_knee": null
+      },
+      "short_chain": {
+        "cost_pick": {
+          "accuracy": 0.895,
+          "budget": 64,
+          "cost_per_correct": 43.787709
+        },
+        "found_knee": 64,
+        "knee_error_steps": 0,
+        "planted_knee": 64
+      }
+    },
+    "mean_knee_error_steps": 0.0
+  },
+  "passed": 10,
+  "results": [
+    {
+      "detail": "errors={'short_chain': 0, 'medium_chain': 0, 'long_chain': 0} mean=0.0",
+      "name": "G1 knee finder recovers every planted knee exactly (0 steps)",
+      "passed": true
+    },
+    {
+      "detail": "found_knee=None accuracies=[0.01, 0.135, 0.245, 0.355, 0.485, 0.58, 0.7]",
+      "name": "G2 no-knee class is reported as no-knee (finder returns None)",
+      "passed": true
+    },
+    {
+      "detail": "required=128 below={'correct': False, 'tokens_used': 127} exact={'correct': True, 'tokens_used': 128} above={'correct': True, 'tokens_used': 128}",
+      "name": "G3 planted early-termination boundary case is exact",
+      "passed": true
+    },
+    {
+      "detail": "long_chain=512 medium_chain=128 no_knee_open_ended=1024 short_chain=64",
+      "name": "G4 cost-per-correct pick lands on the planted knee per class",
+      "passed": true
+    },
+    {
+      "detail": "long_chain=[0.0, 0.01, 0.06, 0.165, 0.355, 0.91, 0.91] medium_chain=[0.005, 0.105, 0.39, 0.9, 0.9, 0.9, 0.9] short_chain=[0.09, 0.31, 0.895, 0.895, 0.895, 0.895, 0.895]",
+      "name": "G5 accuracy at the planted knee equals the plateau (> 0.85)",
+      "passed": true
+    },
+    {
+      "detail": "classes=4 budgets=7",
+      "name": "G6 cost-per-correct reported per budget per class, positive where defined",
+      "passed": true
+    },
+    {
+      "detail": "boundary req=128",
+      "name": "G7 early termination: tokens used never exceed the need when the budget covers it",
+      "passed": true
+    },
+    {
+      "detail": "codes=(0, 2, 2)",
+      "name": "G8 CLI check exit codes 0 / 2 / 2 (pass / bad epsilon / missing file)",
+      "passed": true
+    },
+    {
+      "detail": "two build_report() calls byte-identical as JSON",
+      "name": "G9 full report is deterministic (same seed -> same report)",
+      "passed": true
+    },
+    {
+      "detail": "found=None",
+      "name": "G10 finder is not a plateau-always heuristic: a still-climbing hand curve returns None",
+      "passed": true
+    }
+  ],
+  "total": 10
+}
